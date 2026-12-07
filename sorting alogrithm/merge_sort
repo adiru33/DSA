@@ -1,0 +1,52 @@
+def merge(left, right)
+  result = []
+  i = 0
+  j = 0
+
+  while i < left.length && j < right.length
+    if left[i] >= right[j]
+      result << right[j]
+      j += 1
+    else
+      result << left[i]
+      i += 1
+    end
+  end
+
+  # Append remaining elements from left
+  while i < left.length
+    result << left[i]
+    i += 1
+  end
+
+  # Append remaining elements from right
+  while j < right.length
+    result << right[j]
+    j += 1
+  end
+
+  result
+end
+
+def merge_sort(arr)
+  # Base case
+  return arr if arr.length <= 1
+
+  # Find middle
+  mid = arr.length / 2
+
+  # Divide
+  left = arr[0...mid]
+  right = arr[mid...arr.length]
+
+  # Recursively sort both halves
+  left = merge_sort(left)
+  right = merge_sort(right)
+
+  # Merge sorted halves
+  merge(left, right)
+end
+
+arr = [7, 4, 2, 9, 1, 6]
+
+p merge_sort(arr)

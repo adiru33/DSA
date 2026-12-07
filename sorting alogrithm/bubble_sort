@@ -1,0 +1,39 @@
+arr = [7, 4, 2, 9, 1]
+
+#bubble sort
+
+#pre define method
+
+# p = arr.sort
+# p p
+
+
+(0...arr.length).each do |i|
+
+    swapped = false
+
+    (0...(arr.length - 1 - i)).each do |j|
+
+        if arr[j] > arr[j+1]
+
+            arr[j],arr[j+1] = arr[j+1], arr[j]
+
+            swapped = true
+
+        end
+
+    end
+    break unless swapped
+
+end
+puts arr
+
+
+
+
+
+
+
+
+
+

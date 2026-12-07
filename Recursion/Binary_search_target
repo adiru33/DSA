@@ -1,0 +1,50 @@
+
+
+
+def sorting(arr,left,right, target)
+
+      if left > right
+
+        return -1
+    end
+    
+
+    mid = (left+right)/2
+
+    if(arr[mid] == target)
+        return   mid
+    end
+
+  
+
+
+   
+
+    if arr[mid] < target 
+        left = mid+1
+
+
+    else
+        right = mid-1
+
+    end
+
+     result = sorting(arr,left,right,target)
+    
+
+
+
+
+
+end
+
+arr = [2, 5, 8, 12, 16, 23, 38, 56]
+target = 577
+
+
+result = sorting(arr,left =0,right= arr.length-1,target)
+puts result
+
+
+
+

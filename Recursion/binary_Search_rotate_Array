@@ -1,0 +1,21 @@
+# @param nums [Integer[]]
+# @return [Integer]
+def find_min(nums)
+  min_value(nums, 0, nums.length - 1)
+end
+
+def min_value(nums, left, right)
+  return nums[left] if left >= right
+
+  mid = (left + right) / 2
+
+  if nums[mid] == nums[right]
+    right -= 1
+  elsif nums[mid] < nums[right]
+    right = mid
+  else
+    left = mid + 1
+  end
+
+  min_value(nums, left, right)
+end
